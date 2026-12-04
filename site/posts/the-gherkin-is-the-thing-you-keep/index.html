@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Discovery is the skill, executable specs are the output · Grant Petersen-Speelman</title>
+<meta name="description" content="Discovery is the skill. The Gherkin is what it leaves behind.">
+<link rel="canonical" href="https://grant-ps.com/posts/the-gherkin-is-the-thing-you-keep/">
+<link rel="alternate" type="application/rss+xml" title="Grant Petersen-Speelman" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Grant Petersen-Speelman">
+<meta property="og:title" content="Discovery is the skill, executable specs are the output">
+<meta property="og:description" content="Discovery is the skill. The Gherkin is what it leaves behind.">
+<meta property="og:url" content="https://grant-ps.com/posts/the-gherkin-is-the-thing-you-keep/">
+<meta property="og:image" content="https://grant-ps.com/assets/og-default.png">
+<meta property="article:published_time" content="2026-12-04">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Discovery is the skill, executable specs are the output">
+<meta name="twitter:description" content="Discovery is the skill. The Gherkin is what it leaves behind.">
+<meta name="twitter:image" content="https://grant-ps.com/assets/og-default.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/festive.css">
+<script src="/assets/festive.js"></script>
+<script src="/assets/notebook.js" defer></script>
+<link rel="stylesheet" href="flare.css">
+<script src="flare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="page">
+    <a class="wordmark" href="/"><span class="prompt" aria-hidden="true">~/</span>grant-ps.com<span class="cwd" aria-hidden="true"><span class="cwd-long">/posts/the-gherkin-is-the-thing-you-keep</span><span class="cwd-short">/posts/…</span></span><span class="cursor" aria-hidden="true"></span></a>
+    <nav aria-label="Site"><a href="/feed.xml">rss</a><a href="https://github.com/grantspeelman/grant-ps.com">source</a></nav>
+  </div>
+</header>
+
+<main id="content" class="page">
+  <article class="entry">
+    <header class="entry-head">
+      <p class="label"><span>posts/the-gherkin-is-the-thing-you-keep</span><span class="no">entry #004</span></p>
+      <h1>Discovery is the skill, executable specs are the output</h1>
+      <p class="abstract">Discovery is the skill. The Gherkin is what it leaves behind.</p>
+    </header>
+    <aside class="margin" aria-label="Post details">
+      <dl>
+        <dt>Logged</dt><dd><time datetime="2026-12-04">2026-12-04</time></dd>
+        <dt>Length</dt><dd>1236 words, 7 min</dd>
+        <dt>Tags</dt><dd><ul class="tags"><li>#ai</li><li>#agents</li><li>#gherkin</li><li>#prototyping</li></ul></dd>
+        <dt>Source</dt><dd><a href="https://github.com/grantspeelman/grant-ps.com/blob/main/site/posts/the-gherkin-is-the-thing-you-keep/index.md">Read the markdown source</a></dd>
+      </dl>
+      <nav class="ruler" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li class="now" data-target="content"><a href="#content" aria-current="location">Discovery is the skill, executable specs are the output</a></li>
+          <li data-target="if-you-stop-reading-the-code-what-do-you-hold-on-to"><a href="#if-you-stop-reading-the-code-what-do-you-hold-on-to">If you stop reading the code, what do you hold on to?</a></li>
+          <li data-target="how-the-repo-works"><a href="#how-the-repo-works">How the repo works</a></li>
+          <li data-target="two-chances-for-the-client-to-say-no"><a href="#two-chances-for-the-client-to-say-no">Two chances for the client to say no</a></li>
+          <li data-target="making-green-mean-something"><a href="#making-green-mean-something">Making green mean something</a></li>
+          <li data-target="what-surprised-me"><a href="#what-surprised-me">What surprised me</a></li>
+          <li data-target="prototype-mode-then-real-mode"><a href="#prototype-mode-then-real-mode">Prototype mode, then real mode</a></li>
+          <li data-target="discovery-is-the-skill"><a href="#discovery-is-the-skill">Discovery is the skill</a></li>
+          <li data-target="where-i-could-be-wrong"><a href="#where-i-could-be-wrong">Where I could be wrong</a></li>
+          <li><span class="eof">EOF</span></li>
+        </ol>
+      </nav>
+    </aside>
+    <div class="prose" data-post-body>
+<p><em>Discovery is the skill. The Gherkin is what it leaves behind.</em></p>
+<p>I built a repo whose only job is to turn a conversation into a working prototype in about an hour. The code in it is disposable. The part I care about is the Gherkin it produces.</p>
+<h2 id="if-you-stop-reading-the-code-what-do-you-hold-on-to">If you stop reading the code, what do you hold on to?<a class="anchor" href="#if-you-stop-reading-the-code-what-do-you-hold-on-to" aria-label="Link to this section"></a></h2>
+<p>I've been moving from reading agent output line by line to verifying it from the outside. That leaves an awkward question. If the code is no longer the thing I read, what do I hold on to?</p>
+<p>My answer is an executable specification: plain-language scenarios that describe what the user is trying to achieve, run against the real system, and go red when the behaviour breaks.</p>
+<p>None of this is new. Gherkin has been around for years. What changed is that an agent can now do the tedious work on both sides of it, turning a messy conversation into scenarios and turning scenarios into working software. That moves the scarce skill somewhere else, and I'll get to where.</p>
+<h2 id="how-the-repo-works">How the repo works<a class="anchor" href="#how-the-repo-works" aria-label="Link to this section"></a></h2>
+<p>It started as an experiment. I wanted to see whether I could build a workflow for figuring something out live, in the room with a client or product owner. The flow is simple:</p>
+<ol>
+<li>I talk to the customer about their workflow and paste the transcript, or my rough notes, into the repo.</li>
+<li>A skill turns that into a small Gherkin feature file, plus the assumptions it made and the questions to take back to the customer.</li>
+<li>Agents build it in stages. One designs a GraphQL contract. Backend and frontend builders work in parallel, each with its own reviewer. Another agent writes the Cucumber steps.</li>
+<li>The result shows up in the browser within a minute or two, next to a live report of which scenarios pass.</li>
+</ol>
+<p>The UI and Cucumber both talk to the backend only through GraphQL, so the scenarios use the same door the screen does.</p>
+<p>The skill has opinions. Scenarios are declarative, so they say what the user achieves, never which button they click. They use the customer's own words. And every scenario is tagged <code>@heard</code> if the customer said it, or <code>@assumed</code> if the model inferred it. That one tag does a lot of work in the room.</p>
+<p>It also keeps the first slice thin. At most three scenarios get built. The rest wait in the file until someone says they matter.</p>
+<h2 id="two-chances-for-the-client-to-say-no">Two chances for the client to say no<a class="anchor" href="#two-chances-for-the-client-to-say-no" aria-label="Link to this section"></a></h2>
+<p>Here is a scenario from the repo:</p>
+<pre data-lang="gherkin" tabindex="0"><code>Scenario: The assistant being unavailable is shown, not a crash
+  Given the assistant is unavailable
+  When a team member asks the assistant &quot;When does the office open?&quot;
+  Then the team member is told &quot;The assistant is unavailable right now. Please try again.&quot;
+</code></pre>
+<p>A client can argue with that. They don't need to know what a mutation is. They can say that's not what should happen when the assistant is down, and now the disagreement is on the table before anything is hardened.</p>
+<p>The prototype is their second chance. Some people can't tell whether the rules are right until they see a screen. Others read the rules and spot the gap straight away. With both in front of them, a miss in one has a decent chance of showing up in the other.</p>
+<p>This is also my answer to the obvious objection. If the spec is the source of truth, how do I know it captured what the client meant? I don't, until they react to something real. The prototype is how I find out.</p>
+<h2 id="making-green-mean-something">Making green mean something<a class="anchor" href="#making-green-mean-something" aria-label="Link to this section"></a></h2>
+<p>If the Gherkin is what I keep, a green run has to mean the behaviour works. Three rules in the repo try to make that true.</p>
+<p>The AI is faked in tests. The app calls a real model, but the tests never do. A scenario says what the assistant will answer, for example <code>Given the assistant will answer &quot;The office opens at 9am.&quot;</code>, and the test checks what the system does with it. The same goes for failure: <code>Given the assistant is unavailable</code>. A scenario that depends on a model's exact words isn't a rule. It's a hope.</p>
+<p>Coverage gates sit at 100 percent for the backend and the frontend, and agents are told never to lower a gate or exclude a file to get green.</p>
+<p>Reviewers try to break things. After a builder finishes, a separate reviewer breaks the code in a throwaway worktree and expects the scenarios to go red. If they stay green, the scenario wasn't testing anything, and it goes back.</p>
+<h2 id="what-surprised-me">What surprised me<a class="anchor" href="#what-surprised-me" aria-label="Link to this section"></a></h2>
+<p>How quickly it came together.</p>
+<p>I could watch the Gherkin appear, then watch a working prototype follow it, and the setup was far easier than I expected. That's a bit of a mind bend, and I keep waiting for the catch.</p>
+<p>I haven't found one yet. As far as I can tell, nothing stops a prototype mode like this from being a normal way to start a project.</p>
+<h2 id="prototype-mode-then-real-mode">Prototype mode, then real mode<a class="anchor" href="#prototype-mode-then-real-mode" aria-label="Link to this section"></a></h2>
+<p>This is the part I haven't built yet, so treat it as a bet.</p>
+<p>The repo is in prototype mode. It optimises for speed and is allowed to be rough. I'd like it to have a second mode. You tell the app it's no longer a prototype, and the Gherkin and the GraphQL contract stay exactly where they are while everything underneath gets hardened: linters, security checks, proper error handling, the gates a real product needs. An engineer reviews that work. The scenarios the client already approved are the definition of done.</p>
+<p>I think it could also work against an app that already exists, not only a new one. Gherkin doesn't care what's underneath. I haven't tried that.</p>
+<h2 id="discovery-is-the-skill">Discovery is the skill<a class="anchor" href="#discovery-is-the-skill" aria-label="Link to this section"></a></h2>
+<p>If agents build the thing and the spec says what the thing is, the human work moves to the conversation before any of that.</p>
+<p>Mapping out the workflow. Asking what happens when it goes wrong. Noticing where the client says &quot;usually&quot; and means three different things. That is the job now, whether you're talking to a client or just to yourself about a product you want to build.</p>
+<p>You don't even have to speak Gherkin on the call. A model is good at pulling structure out of a conversation, as long as the conversation went far enough to contain it. Your part is to keep prodding until all the content is there. Then you read the Gherkin, look at the UI, and decide whether to make it real.</p>
+<p>I think this becomes one of the most important skills for engineers. It's also the one that tooling is least likely to hand you.</p>
+<h2 id="where-i-could-be-wrong">Where I could be wrong<a class="anchor" href="#where-i-could-be-wrong" aria-label="Link to this section"></a></h2>
+<p>This is a prediction, and I could be wrong in a few places.</p>
+<p>A tidy Gherkin file can hide a bad assumption. The <code>@assumed</code> tag helps, but only if someone reads it. Prototype mode to real mode might not be as smooth as I'm picturing, because throwaway code has a habit of becoming the product. And not everything reduces to a scenario. Performance, security and data migration don't fit neatly into plain-language rules.</p>
+<p>I'll write again once I've tried the second mode. For now, the thing I keep is the Gherkin. If you think I've got this wrong, I'd like to hear it.</p>
+    </div>
+    <footer class="entry-foot"><span aria-hidden="true">EOF</span><nav aria-label="Post"><a href="/">All writing</a><a href="https://github.com/grantspeelman/grant-ps.com/blob/main/site/posts/the-gherkin-is-the-thing-you-keep/index.md">Read the markdown source</a></nav></footer>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="page">
+    <nav aria-label="Footer"><a href="/feed.xml">RSS feed</a><a href="https://github.com/grantspeelman/grant-ps.com">Source on GitHub</a></nav>
+    <p>Markdown in, hand-written HTML out. No build step.</p>
+  </div>
+</footer>
+</body>
+</html>
