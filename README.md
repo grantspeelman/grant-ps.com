@@ -64,6 +64,7 @@ A map for agents (and Grant): which file owns each concern, which test covers it
 | Page shell and design | `design/shell.md`, `design/BRIEF.md`, `site/assets/` | `bin/guard` (words), `bin/check-pages` (accessibility, layout) | `bin/guard --all`, `bin/check-pages` |
 | Skills | `.claude/skills/publish/SKILL.md`, `.claude/skills/regenerate-site/SKILL.md` | none | run the skill, which ends with its own checks |
 | CI | `.github/workflows/checks.yml`, `.github/workflows/devcontainer-ci.yml` | actionlint, in CI only | push a branch and open a pull request |
+| Cloud session setup | `.claude/hooks/session-start.sh`, `.claude/settings.json` (a SessionStart hook; runs only in claude.ai cloud sessions) | none | in a claude.ai cloud session, `CLAUDE_CODE_REMOTE=true .claude/hooks/session-start.sh`; on a local machine use `bin/setup` |
 | Dev container | `.devcontainer/` (start at `.devcontainer/README.md`) | `.devcontainer/container-structure-test.yaml`, `.devcontainer/smoke-test.sh` | `.github/workflows/devcontainer-ci.yml`, which runs when `.devcontainer/` changes |
 
 ### Environment and services
@@ -71,9 +72,9 @@ A map for agents (and Grant): which file owns each concern, which test covers it
 - **Ruby and Bundler** (`Gemfile`: Ruby 3.3 or later; CI and the dev container use 4.0.7), plus **git**, which `bin/precommit` and `test/precommit_test.rb` call. That is all the tests, `bin/guard`, `bin/meta`, `bin/render` and `bin/preview` need.
 - **Node and npm** only for `bin/check-pages` (Playwright's Chromium and axe-core from `package.json`). It starts `bin/preview` itself.
 - **No services**: no database, no server to start, no API keys. Tests work on temp copies of `test/fixtures/root/`.
-- **Environment variables**: `ALLOW_SLUG_CHANGE=1` is the only override the code reads; it lets `bin/precommit` pass a deleted or renamed published post, with a warning. `BUNDLE_GEMFILE` is set by `lib/blog.rb` when unset.
-- **Network** only for `bin/setup` (gems, npm packages, Chromium).
-- **gitleaks** ships in the dev container; elsewhere the hook skips the staged scan with a warning.
+- **Environment variables**: `ALLOW_SLUG_CHANGE=1` is the only override the code reads; it lets `bin/precommit` pass a deleted or renamed published post, with a warning. `BUNDLE_GEMFILE` is set by `lib/blog.rb` when unset. Apart from the code, `.claude/hooks/session-start.sh` reads Claude Code's `CLAUDE_CODE_REMOTE`, `CLAUDE_PROJECT_DIR` and `CLAUDE_ENV_FILE`.
+- **Network** only for `bin/setup` and, in cloud sessions, `.claude/hooks/session-start.sh` (gems, npm packages, Chromium, gitleaks).
+- **gitleaks** ships in the dev container, and claude.ai cloud sessions get it from `.claude/hooks/session-start.sh`; elsewhere the pre-commit hook skips the staged scan with a warning.
 - **Cloudflare** only at deploy, through Workers Builds on push. Nothing local needs a Cloudflare account or token.
 
 ### What CI runs and what only the hook runs
