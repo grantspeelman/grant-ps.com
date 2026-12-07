@@ -11,5 +11,6 @@ Personal blog for grant-ps.com. Read `README.md` for the workflow.
 - No em-dashes in any copy you write. Do not invent facts about Grant; use `TODO(grant)` placeholders.
 - Never commit `drafts/`, fixture or test posts under `site/posts/`, or secrets.
 - `bin/guard` and `bin/meta --check` must pass before a commit (the pre-commit hook enforces this). `bin/check-pages` must pass before you hand a page to Grant.
+- Keep pull request titles and descriptions simple and high level. Add a Mermaid diagram where it helps explain the change.
 - Design: mobile first and WCAG 2.2 AA, per `design/BRIEF.md`.
 - The original build brief is `PLAN.md`; the build story is in `BUILD_LOG.md`.
