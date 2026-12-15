@@ -1,0 +1,36 @@
+/* Flare for "You built an app with AI in an afternoon. Now where do you host it safely?". The target flow stepper,
+   injected by flare.js under the "build me a todo app" request. No motion, palette tokens only. */
+
+.flow {
+  margin: 1.25em 0 0; padding: .9rem 1rem 1rem;
+  border: 1px solid var(--rule); border-left: 3px solid var(--accent); border-radius: 3px;
+  background: var(--card);
+  font-family: var(--mono); font-size: .85rem; line-height: 1.6;
+}
+.flow-head { margin: 0 0 .5rem; color: var(--muted); font-size: .78rem; }
+
+.prose .flow-steps { margin: 0; padding-left: 1.7rem; }
+.prose .flow-steps > li { margin: 0; padding: .3rem 0; color: var(--muted); }
+.prose .flow-steps > li + li { margin-top: 0; border-top: 1px dashed var(--rule); }
+.prose .flow-steps > li.done { color: var(--ink); }
+.prose .flow-steps > li.now { color: var(--ink); font-weight: 700; }
+
+.flow-controls {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .6rem;
+  margin-top: .7rem; padding-top: .7rem; border-top: 1px dashed var(--rule);
+}
+.flow button {
+  font: inherit; font-size: .78rem; letter-spacing: .05em;
+  color: var(--accent); background: transparent;
+  border: 1px solid var(--accent); border-radius: 4px;
+  padding: .2rem .7rem; min-height: 1.75rem; cursor: pointer;
+}
+.flow button:hover { background: var(--paper); }
+.flow button[aria-disabled="true"] { color: var(--muted); border-color: var(--rule); cursor: default; }
+.flow-status { margin: 0; color: var(--muted); font-size: .78rem; }
+
+@media (forced-colors: active) {
+  .flow, .flow button { border-color: CanvasText; }
+  .flow button[aria-disabled="true"] { color: GrayText; border-color: GrayText; }
+  .prose .flow-steps > li.now { text-decoration: underline; }
+}
