@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>You built an app with AI in an afternoon. Now where do you host it safely? · Grant Petersen-Speelman</title>
+<meta name="description" content="Building personal software is cheap now. Hosting it safely isn't.">
+<link rel="canonical" href="https://grant-ps.com/posts/where-do-you-host-it/">
+<link rel="alternate" type="application/rss+xml" title="Grant Petersen-Speelman" href="/feed.xml">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Grant Petersen-Speelman">
+<meta property="og:title" content="You built an app with AI in an afternoon. Now where do you host it safely?">
+<meta property="og:description" content="Building personal software is cheap now. Hosting it safely isn't.">
+<meta property="og:url" content="https://grant-ps.com/posts/where-do-you-host-it/">
+<meta property="og:image" content="https://grant-ps.com/assets/og-default.png">
+<meta property="article:published_time" content="2026-12-15">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="You built an app with AI in an afternoon. Now where do you host it safely?">
+<meta name="twitter:description" content="Building personal software is cheap now. Hosting it safely isn't.">
+<meta name="twitter:image" content="https://grant-ps.com/assets/og-default.png">
+<link rel="preload" href="/assets/fonts/ibm-plex-sans-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="/assets/style.css">
+<link rel="stylesheet" href="/assets/festive.css">
+<script src="/assets/festive.js"></script>
+<script src="/assets/notebook.js" defer></script>
+<link rel="stylesheet" href="flare.css">
+<script src="flare.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#content">Skip to content</a>
+<header class="topbar">
+  <div class="page">
+    <a class="wordmark" href="/"><span class="prompt" aria-hidden="true">~/</span>grant-ps.com<span class="cwd" aria-hidden="true"><span class="cwd-long">/posts/where-do-you-host-it</span><span class="cwd-short">/posts/…</span></span><span class="cursor" aria-hidden="true"></span></a>
+    <nav aria-label="Site"><a href="/feed.xml">rss</a><a href="https://github.com/grantspeelman/grant-ps.com">source</a></nav>
+  </div>
+</header>
+
+<main id="content" class="page">
+  <article class="entry">
+    <header class="entry-head">
+      <p class="label"><span>posts/where-do-you-host-it</span><span class="no">entry #005</span></p>
+      <h1>You built an app with AI in an afternoon. Now where do you host it safely?</h1>
+      <p class="abstract">Building personal software is cheap now. Hosting it safely isn't.</p>
+    </header>
+    <aside class="margin" aria-label="Post details">
+      <dl>
+        <dt>Logged</dt><dd><time datetime="2026-12-15">2026-12-15</time></dd>
+        <dt>Length</dt><dd>1174 words, 6 min</dd>
+        <dt>Tags</dt><dd><ul class="tags"><li>#ai</li><li>#selfhosting</li><li>#tailscale</li><li>#security</li></ul></dd>
+        <dt>Source</dt><dd><a href="https://github.com/grantspeelman/grant-ps.com/blob/main/site/posts/where-do-you-host-it/index.md">Read the markdown source</a></dd>
+      </dl>
+      <nav class="ruler" aria-label="On this page">
+        <p>On this page</p>
+        <ol>
+          <li class="now" data-target="content"><a href="#content" aria-current="location">You built an app with AI in an afternoon. Now where do you host it safely?</a></li>
+          <li data-target="the-short-version"><a href="#the-short-version">The short version</a></li>
+          <li data-target="the-longer-version"><a href="#the-longer-version">The longer version</a></li>
+          <li data-target="the-gap-isn-t-building-it-s-hosting"><a href="#the-gap-isn-t-building-it-s-hosting">The gap isn't building, it's hosting</a></li>
+          <li data-target="private-by-construction"><a href="#private-by-construction">Private by construction</a></li>
+          <li data-target="from-idea-to-my-phone-in-under-two-weeks"><a href="#from-idea-to-my-phone-in-under-two-weeks">From idea to my phone in under two weeks</a></li>
+          <li data-target="what-isn-t-solved"><a href="#what-isn-t-solved">What isn't solved</a></li>
+          <li data-target="the-pieces-exist-the-product-doesn-t"><a href="#the-pieces-exist-the-product-doesn-t">The pieces exist, the product doesn't</a></li>
+          <li><span class="eof">EOF</span></li>
+        </ol>
+      </nav>
+    </aside>
+    <div class="prose" data-post-body>
+<h2 id="the-short-version">The short version<a class="anchor" href="#the-short-version" aria-label="Link to this section"></a></h2>
+<p>Building a personal app with AI now takes an afternoon, but there's nowhere safe for most people to put it. The laptop isn't your phone, and the public internet is no place for your family's data. Humhive is my attempt at a fix: apps live on a private Tailscale network, so only your devices can reach them, and the browser limits what each app can do. In under two weeks it went from an idea to Claude Code deploying an app over MCP that opens on my iPhone. The security layers were proven in spikes but aren't in the running version yet, and a few leaks, like cookies and WebRTC, are still unsolved.</p>
+<h2 id="the-longer-version">The longer version<a class="anchor" href="#the-longer-version" aria-label="Link to this section"></a></h2>
+<p><em>Building personal software is cheap now. Hosting it safely isn't.</em></p>
+<p>So I've been building personal HTML tools for myself. I generated one to help me stay on top of my career, and another to help me stay on top of my children's learning. Both are stuck on my laptop, because I wouldn't dare put them on the public internet.</p>
+<p>The ideas are endless, and a personal tool now takes an afternoon with an agent. A tracker for your career, a dashboard for your children's learning. You describe it, the assistant builds it, and you download a single HTML file.</p>
+<p>Then you hit the question nobody answered for you. Where does it live?</p>
+<h2 id="the-gap-isn-t-building-it-s-hosting">The gap isn't building, it's hosting<a class="anchor" href="#the-gap-isn-t-building-it-s-hosting" aria-label="Link to this section"></a></h2>
+<p>Most people building apps on claude.ai or ChatGPT end up with that one HTML file. They have two options, and neither is good.</p>
+<p>Keep it on the laptop, and it's not on your phone, which is where you actually wanted it. Put it on the public internet, and you've exposed your career notes or your children's learning records to drive-by scanning by strangers, for an app only your family will ever open.</p>
+<p>Technical people solve this with a home server, a reverse proxy and some care. The people now building the most apps are not technical people. They shouldn't need to know what Docker, GitHub or a terminal is.</p>
+<p>There's a second, less obvious problem. A static HTML app doesn't run on the server. It runs in your browser. So the usual answer, sandbox the server, doesn't protect you from an app that quietly sends what you type somewhere else. The protection has to live in the browser too.</p>
+<h2 id="private-by-construction">Private by construction<a class="anchor" href="#private-by-construction" aria-label="Link to this section"></a></h2>
+<p>The idea I've been working on is called Humhive: a private, safe home for the apps you build with AI. Drop in an app, open it on your phone, and only your devices can reach it.</p>
+<p>It starts with one decision. Apps never go on the public internet. They live on a private network, a Tailscale tailnet, so only devices you've signed in can reach them. That removes the biggest class of risk outright, rather than trying to defend against it.</p>
+<p>Then it limits what an app can do once it's inside:</p>
+<ul>
+<li>A strict Content-Security-Policy on every app, so it can't load outside scripts or send data to an outside server.</li>
+<li>A sandboxed frame, which blocks pop-ups, downloads and navigating the page away.</li>
+<li>Libraries an app pulls from a CDN get fetched once, pinned and served locally, so the policy can stay strict.</li>
+</ul>
+<p>One principle runs through the design. When a choice trades our effort against the user's, we take on the work. Tailscale is built into the store itself, so the host needs no separate app, and setup is one install plus one sign-in. The goal is that a user meets the word &quot;Tailscale&quot; once, during setup, and never thinks about it again.</p>
+<h2 id="from-idea-to-my-phone-in-under-two-weeks">From idea to my phone in under two weeks<a class="anchor" href="#from-idea-to-my-phone-in-under-two-weeks" aria-label="Link to this section"></a></h2>
+<p>I wrote the first brainstorm on 3 December. Here's roughly how it went from there.</p>
+<p><strong>Spikes first.</strong> Before building the store, I tested the risky parts on their own. I collected 15 sample apps built by AI assistants and ran them through the packaging checks. With the policy and sandbox in place, every request, load, pop-up and navigation I tested was blocked in Chromium. The apps also kept opening offline with the host stopped, which matters if the store runs on a laptop that sleeps.</p>
+<p><strong>Then a change of direction.</strong> Drag and drop was going to be the main way in. But the people I'm building for already make their apps with an assistant, so the assistant should be the one to deploy it. The store now ships an MCP server, and the target for the first version is a single request in Claude Code:</p>
+<pre tabindex="0"><code>build me a todo app and put it on my phone
+</code></pre>
+<p>Claude builds it, deploys it and replies with a link and a QR code. Scan it, add it to the Home Screen, and it opens full screen with its own name and icon.</p>
+<p><strong>Where it is now.</strong> As of this week, Claude Code deploys an app over MCP, my iPhone opens it over the tailnet, and the store page is tested end to end.</p>
+<p>I made some code design decisions up front: the libraries, a hexagonal layout, 100% test coverage, GraphQL and Cucumber. I also planned the work as thin slices, each with a runnable done check, and had agents build each slice behind the CI checks. That way Claude generates code in a shape I'm happy with, and I can focus on the proof of concept.</p>
+<h2 id="what-isn-t-solved">What isn't solved<a class="anchor" href="#what-isn-t-solved" aria-label="Link to this section"></a></h2>
+<p>It's early, so here's what I know is missing or doesn't work yet.</p>
+<p>The running version doesn't have the security layers yet. The policy, the sandboxed frame and per-app origins were proven in the spikes, and they're deliberately left out of the first working loop. That loop was about getting something real running end to end.</p>
+<p>Cookies can leak between apps. <code>ts.net</code> is on the Public Suffix List, so every host on a tailnet counts as one site. Apps on their own hostnames can't read each other's saved data, but they can set cookies across the whole tailnet.</p>
+<p>A deliberately malicious app could still leak a little data through WebRTC or host-name lookups. The policy stops the obvious routes, not every route.</p>
+<p>Most of this was only tested in desktop Chromium. iPhone Safari is still to test.</p>
+<h2 id="the-pieces-exist-the-product-doesn-t">The pieces exist, the product doesn't<a class="anchor" href="#the-pieces-exist-the-product-doesn-t" aria-label="Link to this section"></a></h2>
+<p>None of the parts are new. TSLink puts apps on private addresses on a tailnet. Umbrel and CasaOS give home servers an app-store feel. Coolify and Dokploy make self-hosted deploys easy. Docker Sandboxes isolate backend code.</p>
+<p>What I couldn't find is one thing that combines them for someone who has never opened a terminal: private by default, checked on the way in, and an icon on their phone at the end.</p>
+<p>The code is at <a href="https://github.com/grantspeelman/humhive">grantspeelman/humhive</a>. I'll write again with how the first working version holds up.</p>
+<p>If you build apps with AI for yourself or your family, I'd like to know where you put them today. And if you think I've got this wrong, I'd like to hear that too.</p>
+    </div>
+    <footer class="entry-foot"><span aria-hidden="true">EOF</span><nav aria-label="Post"><a href="/">All writing</a><a href="https://github.com/grantspeelman/grant-ps.com/blob/main/site/posts/where-do-you-host-it/index.md">Read the markdown source</a></nav></footer>
+  </article>
+</main>
+
+<footer class="site-foot">
+  <div class="page">
+    <nav aria-label="Footer"><a href="/feed.xml">RSS feed</a><a href="https://github.com/grantspeelman/grant-ps.com">Source on GitHub</a></nav>
+    <p>Markdown in, hand-written HTML out. No build step.</p>
+  </div>
+</footer>
+</body>
+</html>
